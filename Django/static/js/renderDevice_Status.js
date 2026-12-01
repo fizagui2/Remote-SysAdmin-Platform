@@ -1,55 +1,92 @@
-let availableDevices = [];
+import { availableDevices, renderAvailableDevices, getDeviceStatus } from "./load_devices";
+
+/* >> CURRENT SORTING ORDER VARIABLE */
 let deviceSortOrder = "active";
 
-function renderDeviceOptionHelper(optionLink){
-    optionLink.addEventListener("click", function(event){
-        event.preventDefault(); // to prevent the <a> href default
-
-    });
-}
-
-function renderDevicesByStatus(){
-    const optionLink = document.getElementById();
-    switch(optionLink){
+function SortDevicesFunction(sortType){
+    const sortedDevices = [...availableDevices];
+    switch(sortType){
         case "online-devices":
-                renderDeviceOptionHelper(optionLink)
-                return;
+            sortedDevices.sort((a, b) => {
+                return getDeviceStatus(a) === "Online" ? -1 : 1;
+            });
+            break;
         case "offline-devices":
-
-            return;
+            sortedDevices.sort((a, b) => {
+                return getDeviceStatus(a) === "Offline" ? -1 : 1;
+            });
+            break;
         case "name-asc-devices":
-            return;
+            sortedDevices.sort((a, b) => {
+                return a.hostname.localeCompare(b.hostname);
+            });
+            break;
         case "name-desc-devices":
-            return;
+            sortedDevices.sort((a, b) => {
+                return b.hostname.localeCompare(a.hostname);
+            });
+            break;
         default:
-            return 0;
+            sortedDevices.sort((a, b) => {
+                return getDeviceStatus(a) === "Online" ? -1 : 1;
+            });
+            break;
     }
-    
-    
-    
+    renderAvailableDevices(sortedDevices);
+    deviceSortOrder = sortType;
 }
 
-// ONLINE FIRST DEVICE SORTED 
-// OFFLINE FIRST DEVICE SORTED
-// NAME ASC DEVICE SORTED
-// NAME DESC DEVICE SORTED
-
-
-/*
-const devices = document.getElementById("computers-container");
-    if (!devices){ return; }
-    const sortedDevicesByStatus = [...availableDevices];
-    sortedDevicesByStatus.sort((a, b) => {
-        switch(deviceSortOrder){
-            case "":
-                return;
-            case "":
-                return;
-            case "":
-                return;
-            default:
-                return 0;
-        }
+function RenderDevicesByStatus(){
+    const sortingOptions = [
+        "online-devices",
+        "offline-devices",
+        "name-asc-devices",
+        "name-desc-devices"
+    ];
+    sortingOptions.forEach(optionId => {
+        const optionLink = document.getElementById(optionId);
+        if(!optionLink){ return; }
+        optionLink.addEventListener("click", event => {
+            event.preventDefault();
+            sortedDevices(optionId);
+        });
     });
+}
 
-*/
+document.addEventListener("DOMContentLoaded", () => {
+    RenderDevicesByStatus();
+});
+
+// function renderDevicesByStatus(){
+//     const optionLink = document.getElementById();
+//     switch(optionLink){
+//         case "online-devices":
+//             // ONLINE FIRST DEVICE SORTED 
+//             renderDeviceOptionHelper(optionLink);
+//             return;
+//         case "offline-devices":
+//             // OFFLINE FIRST DEVICE SORTED
+//             renderDeviceOptionHelper(optionLink);
+//             return;
+//         case "name-asc-devices":
+//             // NAME ASC DEVICE SORTED
+//             renderDeviceOptionHelper(optionLink);
+//             return;
+//         case "name-desc-devices":
+//             // NAME DESC DEVICE SORTED
+//             renderDeviceOptionHelper(optionLink);
+//             return;
+//         default:
+//             return 0;
+//     }
+// }
+
+
+// function renderDeviceOptionHelper(optionLink){
+//     const itemList = document.getElementById("computers-container");
+//     optionLink.addEventListener("click", function(event){
+//         event.preventDefault(); // to prevent the <a> href default
+//         const items = Array.from(itemList.getElementsByTagName("div"));
+//         items.sort((a, b))
+//     });
+// }
