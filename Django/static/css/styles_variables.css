@@ -113,9 +113,9 @@
     --process-btn-txt: #2c1e50;
     --process-btn-bg2: #ffffff;
     /* SERVICES PAGE */
-    --services-start-btn-bg: #b1ffcfef;
-    --services-stop-btn-bg: #ff4949;
-    --services-restart-btn-bg: #ffd035;
+    --services-start-btn-bg: #46ec85ef;
+    --services-stop-btn-bg: #f93c3c;
+    --services-restart-btn-bg: #dfb015;
     /* BUTTONS */
     --buttons-color:#9debff;
     --buttons-color-var1: radial-gradient(circle at 50% 50%, #5fafa3d7 0%, #15174b 50%, #111b3d 80%, #060617 100%);

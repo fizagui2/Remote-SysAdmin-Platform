@@ -1,6 +1,10 @@
 {% extends 'base_dshb.html' %}
 {% load static %}
 
+{% block extra_js %}
+<script src="{% static 'js/show_hide_password.js' %}" defer></script>
+{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/profile_styles.css' %}">
 {% endblock %}
@@ -92,7 +96,7 @@
                     <label for="{{ password_form.old_password.id_for_label }}">Current Password</label>
                     <div class="password-wrapper">
                         {{ password_form.old_password }}
-                        <button type="button" class="toggle-pw" onclick="togglePassword('{{ password_form.old_password.id_for_label }}', this)">Show</button>
+                        <button type="button" class="toggle-pw" onclick="togglePassword('{{ password_form.old_password.id_for_label }}', this)" id="toggleButton">Show</button>
                     </div>
                     {% for error in password_form.old_password.errors %}
                         <small class="field-error">{{ error }}</small>
@@ -104,7 +108,7 @@
                         <label for="{{ password_form.new_password1.id_for_label }}">New Password</label>
                         <div class="password-wrapper">
                             {{ password_form.new_password1 }}
-                            <button type="button" class="toggle-pw" onclick="togglePassword('{{ password_form.new_password1.id_for_label }}', this)">Show</button>
+                            <button type="button" class="toggle-pw" onclick="togglePassword('{{ password_form.new_password1.id_for_label }}', this)" id="toggleButton">Show</button>
                         </div>
                         {% for error in password_form.new_password1.errors %}
                             <small class="field-error">{{ error }}</small>
@@ -115,7 +119,7 @@
                         <label for="{{ password_form.new_password2.id_for_label }}">Confirm New Password</label>
                         <div class="password-wrapper">
                             {{ password_form.new_password2 }}
-                            <button type="button" class="toggle-pw" onclick="togglePassword('{{ password_form.new_password2.id_for_label }}', this)">Show</button>
+                            <button type="button" class="toggle-pw" onclick="togglePassword('{{ password_form.new_password2.id_for_label }}', this)" id="toggleButton">Show</button>
                         </div>
                         {% for error in password_form.new_password2.errors %}
                             <small class="field-error">{{ error }}</small>

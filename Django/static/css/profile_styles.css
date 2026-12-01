@@ -1,15 +1,27 @@
 @import 'styles_variables.css';
 @import 'styles.css';
-
 /* MAIN CONTAINER */
-.profile-container {
-    width: min(100% - 2rem, 1100px);
-    margin: 2rem auto;
-    padding-bottom: 2rem;
+/* FIXING DASHBOARD ISSUES WITH SCREEN */
+.profile-container{
     color: var(--text-color);
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 2rem auto;
+    padding: 0 1.5rem 2rem;
     box-sizing: border-box;
+    overflow-x: clip;
+    justify-content: center;
+    align-items: center;
 }
 
+.dashboard-main:has(.profile-container){
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+/*PREVENT CHILD ELEMENTS FROM EXPANDING*/
 /* HEADER */
 .profile-header {
     display: flex;
@@ -48,30 +60,6 @@
     color: var(--subtitle);
 }
 
-/* ALERTS */
-.profile-alerts {
-    margin-bottom: 1.5rem;
-}
-
-.alert {
-    padding: 0.9rem 1.15rem;
-    border-radius: 10px;
-    font-size: 0.92rem;
-    margin-bottom: 0.75rem;
-    overflow-wrap: anywhere;
-}
-.alert-success {
-    background: var(--green-color);
-    border: 1px solid var(--buttons-border-variant5);
-    color: var(--white-col);
-}
-.alert-error,
-.alert-danger {
-    background: var(--red-color);
-    border: 1px solid var(--buttons-border-variant7);
-    color: var(--white-col);
-}
-
 /* CARD GRID */
 .profile-grid {
     display: grid;
@@ -81,16 +69,14 @@
 }
 
 .profile-info-card {
-    min-width: 0;
+    min-width: 200px;
     width: 100%;
     box-sizing: border-box;
     background: var(--comp-gradient, var(--base-variant));
     border: 1px solid var(--buttons-border-variant1);
     border-radius: 14px;
     padding: clamp(1rem, 2.5vw, 1.75rem);
-    box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.2),
-        0 0 14px -6px var(--profile-shadow);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), 0 0 14px -6px var(--profile-shadow);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .profile-info-card:hover {
@@ -297,8 +283,32 @@
     transform: translateY(0);
 }
 
-/* RESPONSIVENESS */
 
+/* ALERTS */
+.profile-alerts {
+    margin-bottom: 1.5rem;
+}
+
+.alert {
+    padding: 0.9rem 1.15rem;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    margin-bottom: 0.75rem;
+    overflow-wrap: anywhere;
+}
+.alert-success {
+    background: var(--green-color);
+    border: 1px solid var(--buttons-border-variant5);
+    color: var(--white-col);
+}
+.alert-error,
+.alert-danger {
+    background: var(--red-color);
+    border: 1px solid var(--buttons-border-variant7);
+    color: var(--white-col);
+}
+
+/* RESPONSIVENESS SMALL SCREENS & STUFF*/
 @media (max-width: 950px) {
     .profile-grid {
         grid-template-columns: 1fr;
