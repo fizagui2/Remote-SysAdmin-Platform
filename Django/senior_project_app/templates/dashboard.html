@@ -6,6 +6,7 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="{% static 'js/renderDevice_Status.js' %}" defer></script>
 <script type="module" src="{% static 'js/no_devices_advertisement.js' %}"></script>
 <script src="{% static 'js/live_search.js' %}" defer></script>
 {% endblock %}
@@ -21,7 +22,7 @@
                 <h1>Devices connected</h1>
                 <div class="dashboard-devices-actions">
                     <a href="{% url 'add_device' %}" class="add-device-button-var1">+ Add Device</a>
-                    <a href="#" class="add-device-button-var1 remove-device-button-var1">- Remove Device</a>
+                    <a href="{% url 'add_device' %}" class="add-device-button-var1 remove-device-button-var1">- Remove Device</a>
                 </div>
             </div>
             <div id="computers-container" class="devices-block">

@@ -107,9 +107,9 @@
     --process-btn-txt: #2c1e50;
     --process-btn-bg2: #ffffff;
     /* SERVICES PAGE */
-    --services-start-btn-bg: #b1ffcfef;
-    --services-stop-btn-bg: #ff4949;
-    --services-restart-btn-bg: #ffd035;
+    --services-start-btn-bg: #46ec85ef;
+    --services-stop-btn-bg: #f93c3c;
+    --services-restart-btn-bg: #dfb015;
     /* TEXT */
     --text-color:#ffffff;
     --text-color-var1: #a5e1facb;
@@ -204,6 +204,16 @@
     /* FOOTER */
     --footer-text: #7070da;
     --footer-text-transition: #c28cff;
+    /* PROFILE */
+    --profile-subtitle: #c7b4ff;
+    --profile-extra-info: #ffffff;
+    --profile-avatar1: #fa9bffd6;
+    --profile-avatar2: #561eff;
+    --profile-button-show: #ffd936;
+    --profile-border-entries: rgba(139, 255, 212, 0.94);
+    --profile-button: #1b0b34;
+    --profile-button2: #5c41d2;
+    --profile-card-bg: #252144ec;
 }
 
 *, *::before, *::after {

@@ -22,8 +22,15 @@ from .models import Computer, Command
 from django.shortcuts import render, redirect
 from .forms import RegisterForm
 
-# >> FOR LIVE SEARCH (Devices)
+# >> FOR LIVE SEARCH (Devices) | PROBABLY REMOVED
 from django.db.models import Q
+
+# >> FOR PROFILE PAGE CONFIG
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth import update_session_auth_hash
+from django.shortcuts import render, redirect
 
 
 # test (PLEASE IGNORE, porque no se si functionara ay Dios mio santo :O)
@@ -140,7 +147,37 @@ def dashboard(request):
 
 @login_required
 def profile(request):
-    return render(request, 'profile.html', {})
+    password_form = PasswordChangeForm(user=request.user)
+    if request.method == "POST":
+        action = request.POST.get("action")
+        # >> update personal info section
+        if action == "update_info":
+            first_name = request.POST.get("first_name", "").strip()
+            last_name = request.POST.get("last_name", "").strip()
+            if not first_name or not last_name:
+                messages.error(request, "First name and last name cannot be empty.")
+            else:
+                request.user.first_name = first_name
+                request.user.last_name = last_name
+                request.user.save(update_fields=["fist_name", "last_name"])
+                messages.success(request, "Your personal information was updated succesfully!")
+            return redirect("profile")
+        elif action == "change_password":
+            password_form = PasswordChangeForm(user=request.user, data=request.POST)
+            if password_form.is_valid():
+                user = password_form.save()
+                update_session_auth_hash(request, user)
+                messages.success(request, "Your password was changed successfully!")
+                return redirect("profile")
+            else:
+                messages.error(request, "Please correct the errors below.")
+        else:
+            messages.error(request, "Invalid profile action.")
+            return redirect("profile")
+    context = {
+        "password_form": password_form,
+    }
+    return render(request, 'profile.html', context)
 
 # >>> DASHBOARD SIDEBAR OPTIONS y asi bro no se
 @login_required

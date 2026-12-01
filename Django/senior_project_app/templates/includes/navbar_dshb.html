@@ -11,15 +11,17 @@
         <div class="collapse navbar-collapse" id="dashboardNavbarContent">
             <ul class="navbar-nav dashboard-nav ms-lg-auto">
                 <li><a href="{% url 'dashboard' %}" class="nav-link dashboard-nav-link bolded">📱Devices</a></li>
-                <li><a href="#" class="nav-link dashboard-nav-link bolded">🟢Active Devices</a></li>
-                <li><a href="#" class="nav-link dashboard-nav-link bolded">🔴Offline Devices</a></li>
+                <li><a href="#" class="nav-link dashboard-nav-link bolded" id="online-devices">🟢Active Devices</a></li>
+                <li><a href="#" class="nav-link dashboard-nav-link bolded" id="offline-devices">🔴Offline Devices</a></li>
+                <li><a href="#" class="nav-link dashboard-nav-link bolded" id="name-asc-devices">⬆️Order by Name (A-Z)</a></li>
+                <li><a href="#" class="nav-link dashboard-nav-link bolded" id="name-desc-devices">⬇️Order by Name (Z-A)</a></li>
                 <li><a href="{% url 'home' %}" class="nav-link dashboard-nav-link bolded">🏠Homepage</a></li>
                 <!-- Search stuff -->
             </ul>
-            <form class="d-flex dashboard-search" role="search">
+            <!-- <form class="d-flex dashboard-search" role="search">
                 <input class="form-control" type="search" placeholder="Search devices..." aria-label="Search devices">
                 <button class="general-button button-search" type="submit">🔍Search</button>
-            </form>
+            </form> -->
         </div>
     </div>
 </nav>
