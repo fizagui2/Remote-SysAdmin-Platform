@@ -204,6 +204,16 @@
     /* FOOTER */
     --footer-text: #7070da;
     --footer-text-transition: #c28cff;
+    /* PROFILE */
+    --profile-subtitle: #c7b4ff;
+    --profile-extra-info: #ffffff;
+    --profile-avatar1: #fa9bffd6;
+    --profile-avatar2: #561eff;
+    --profile-button-show: #ffd936;
+    --profile-border-entries: rgba(139, 255, 212, 0.94);
+    --profile-button: #1b0b34;
+    --profile-button2: #5c41d2;
+    --profile-card-bg: #252144ec;
 }
 
 *, *::before, *::after {

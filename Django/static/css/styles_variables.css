@@ -213,4 +213,15 @@
     /* FOOTER */
     --footer-text: #1d1d39;
     --footer-text-transition: #200045;
+    /* PROFILE */
+    --profile-subtitle: #c4ffa5;
+    --profile-subtitle2: #b31bd5;
+    --profile-extra-info: #ffffff;
+    --profile-avatar1: #005d51de;
+    --profile-avatar2: #66ff4e;
+    --profile-button-show: #fffe90;
+    --profile-border-entries: rgba(139, 255, 212, 0.94);
+    --profile-button: #1b0b34;
+    --profile-button2: #5c41d2;
+    --profile-card-bg: #213144f1;
 }
