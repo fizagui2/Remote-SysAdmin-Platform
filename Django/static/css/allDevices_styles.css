@@ -163,7 +163,7 @@
 
 /* EMPTY STATE FOR LOADING DEVICES */
 .devices-empty-state{
-    grid-column: 1 / -1;
+    grid-column: 1;
     width: 100%;
     padding: 45px 25px;
     margin: 25px 0;
