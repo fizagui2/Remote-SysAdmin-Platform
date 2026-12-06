@@ -569,6 +569,29 @@ class RegisterTests(TestCase):
         self.assertRedirects(response, "/dashboard/", fetch_redirect_response=False)
 
 
+class ProfileTests(TestCase):
+    """The profile page saves a new first and last name."""
+
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            "ana@example.com", "ana@example.com", "correct-horse-42", first_name="Ana", last_name="Lopez",
+        )
+        self.client.force_login(self.user)
+
+    def test_new_name_is_saved(self):
+        response = self.client.post(
+            "/profile/", {"action": "update_info", "first_name": "Maria", "last_name": "Garcia"},
+        )
+        self.assertRedirects(response, "/profile/", fetch_redirect_response=False)
+        self.user.refresh_from_db()
+        self.assertEqual((self.user.first_name, self.user.last_name), ("Maria", "Garcia"))
+
+    def test_empty_name_is_rejected(self):
+        self.client.post("/profile/", {"action": "update_info", "first_name": "", "last_name": "Garcia"})
+        self.user.refresh_from_db()
+        self.assertEqual((self.user.first_name, self.user.last_name), ("Ana", "Lopez"))
+
+
 class OwnershipTests(TestCase):
     """Each account sees only its own machines, superusers included."""
 
