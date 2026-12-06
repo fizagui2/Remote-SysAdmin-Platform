@@ -159,7 +159,7 @@ def profile(request):
             else:
                 request.user.first_name = first_name
                 request.user.last_name = last_name
-                request.user.save(update_fields=["fist_name", "last_name"])
+                request.user.save(update_fields=["first_name", "last_name"])
                 messages.success(request, "Your personal information was updated succesfully!")
             return redirect("profile")
         elif action == "change_password":
