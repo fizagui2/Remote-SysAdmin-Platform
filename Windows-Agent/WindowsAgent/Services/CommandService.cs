@@ -118,7 +118,7 @@ public class CommandService
         if (string.IsNullOrEmpty(command.FilePath))
             return Failed(command, "No FilePath provided.");
 
-        if (!PathGuard.IsAllowed(command.FilePath))
+        if (!PathGuard.IsAllowedForWrite(command.FilePath))
             return Failed(command, $"'{command.FilePath}' is outside the folders this agent is allowed to access.");
 
         Directory.CreateDirectory(command.FilePath);
@@ -132,7 +132,7 @@ public class CommandService
         if (string.IsNullOrEmpty(command.FilePath) || string.IsNullOrEmpty(command.NewPath))
             return Failed(command, "Both FilePath and NewPath are required.");
 
-        if (!PathGuard.IsAllowed(command.FilePath) || !PathGuard.IsAllowed(command.NewPath))
+        if (!PathGuard.IsAllowedForWrite(command.FilePath) || !PathGuard.IsAllowedForWrite(command.NewPath))
             return Failed(command, "Source and destination must both be inside the folders this agent is allowed to access.");
 
         if (Directory.Exists(command.FilePath))

@@ -4,6 +4,7 @@ namespace WindowsAgent.Services;
 public static class PathGuard
 {
     public static readonly string AllowedRoot = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+    private static readonly string StartupFolder = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
 
     public static bool IsAllowed(string? path)
     {
@@ -26,6 +27,23 @@ public static class PathGuard
             || fullPath.StartsWith(fullRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 
         return withinRoot && !HasReparsePointBetween(fullRoot, fullPath);
+    }
+
+    //for create_folder/move_path only - list_directory still uses IsAllowed, so browsing into
+    //AppData is unaffected. no write operation may touch the Startup folder, since anything placed there runs at next
+    //login, an existing file already on the machine  could otherwise be
+    //moved there with no upload needed at all
+    public static bool IsAllowedForWrite(string? path)
+    {
+        if (!IsAllowed(path))
+            return false;
+
+        var fullPath = Path.GetFullPath(path!);
+        var fullStartup = Path.GetFullPath(StartupFolder);
+        var touchesStartup = fullPath.Equals(fullStartup, StringComparison.OrdinalIgnoreCase)
+            || fullPath.StartsWith(fullStartup + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+
+        return !touchesStartup;
     }
 
     //Path.GetFullPath only resolves ".." segments, not junctions/symlinks, so a reparse point sitting
