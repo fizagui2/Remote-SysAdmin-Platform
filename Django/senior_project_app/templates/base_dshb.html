@@ -27,7 +27,6 @@
     <link rel="stylesheet" href="{% static 'css/allDevices_styles.css'%}">
     <link rel="stylesheet" href="{% static 'css/images_styles.css'%}">
     <link rel="stylesheet" href="{% static 'css/dashboard_styles.css'%}">
-    <!-- <link rel="stylesheet" href="{% static 'css/.css'%}"> -->
     {% block extra_css %} {% endblock %}
 </head>
 
@@ -45,7 +44,6 @@
                 <a href="#" class="sidebar-brand">  
                     <span class="sidebar-text">Devices features</span> 
                 </a>
-                <!-- <button class="ss-sidebar-toggle bolded" id="ss-sidebar-toggle" type="button" aria-label="Open dashboard sidebar" aria-controls="dashboardSidebar" aria-expanded="false">☰</button> -->
                 <button class="sidebar-toggle bolded" id="sidebarToggle" type="button" aria-label="Toggle sidebar">☰</button>
             </div>
             <hr>
@@ -92,12 +90,6 @@
                         <span class="sidebar-text">Remove Devices</span>
                     </a> 
                 </li>
-                <!-- <li> 
-                    <a href="#" class="nav-link text-white"> 
-                        <span class="sidebar-icon">⚙️</span>
-                        <span class="sidebar-text">Devices Memory/CPU status</span>
-                    </a> 
-                </li> -->
             </ul>
             <hr>
             <div class="dropdown"> 
@@ -106,7 +98,6 @@
                 </a>
                 <ul class="dropdown-menu-user dropdown-menu dropdown-menu-dark text-small shadow">
                     <li><a class="dmu-item dropdown-item" href="{% url 'add_device' %}">➕New Device...</a></li>
-                    <!-- <li><a class="dmu-item dropdown-item" href="#">⚙️Settings</a></li> -->
                     <li><a class="dmu-item dropdown-item" href="{% url 'profile' %}">👤Profile</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li>
