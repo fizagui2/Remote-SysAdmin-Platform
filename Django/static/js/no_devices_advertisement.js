@@ -14,7 +14,7 @@ async function loadComputers(){
                 <div class="devices-empty-state">
                     <h3>No devices yet :(</h3>
 
-                    <p>Add your first computer to start monitoring its status and performance bro :d</p>
+                    <p>Add your first computer to start monitoring its status and performance</p>
                     <a href="/add-device/" class="add-device-button">+ Add Your First Device</a>
                 </div>
             `;
