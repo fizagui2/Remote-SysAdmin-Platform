@@ -459,6 +459,9 @@ def agent_command_result(request):
     print("Received command result:", data)
     return JsonResponse({"status": "received"})
 
+
+PROTECTED_SERVICE_NAMES = {"wuauserv", "windefend", "mpssvc", "eventlog", "termservice", "sshd"}
+
 @login_required
 def debug_queue_command(request):
     if request.method != "POST":
@@ -469,12 +472,27 @@ def debug_queue_command(request):
     # someone else's gets the same 404, and nothing is created.
     computer = get_object_or_404(_visible_computers(request.user), hostname=hostname)
 
+    command_name = request.POST.get("command")
+    service_name = request.POST.get("service_name") or None
+    if command_name in ("start_service", "stop_service", "restart_service"):
+        # Only a service this machine has actually reported can be targeted, never an arbitrary
+        # name - but the agent reports every installed service, so this alone still includes
+        # things like Windows Update. The protected list below is what actually excludes those.
+        known_names = {
+            s.get("Name") for s in (computer.latest_services or {}).get("Services") or []
+            if isinstance(s, dict)
+        }
+        if service_name not in known_names:
+            return HttpResponse(status=400)
+        if service_name is not None and service_name.lower() in PROTECTED_SERVICE_NAMES:
+            return HttpResponse(status=400)
+
     pid = request.POST.get("pid")
     command = Command.objects.create(
         computer=computer,
-        command=request.POST.get("command"),
+        command=command_name,
         pid=int(pid) if pid else None,
-        service_name=request.POST.get("service_name") or None,
+        service_name=service_name,
         file_path=request.POST.get("file_path") or None,
         new_path=request.POST.get("new_path") or None,
     )
