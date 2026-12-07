@@ -43,7 +43,12 @@ public static class PathGuard
         var touchesStartup = fullPath.Equals(fullStartup, StringComparison.OrdinalIgnoreCase)
             || fullPath.StartsWith(fullStartup + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 
-        return !touchesStartup;
+        // the other direction matters just as much: operating on an ANCESTOR of Startup (e.g.
+        // ...\Start Menu\Programs) lets it be renamed or replaced wholesale, carrying the real
+        // Startup folder along with it - that's how the check above alone gets bypassed
+        var containsStartup = fullStartup.StartsWith(fullPath + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+
+        return !touchesStartup && !containsStartup;
     }
 
     //Path.GetFullPath only resolves ".." segments, not junctions/symlinks, so a reparse point sitting

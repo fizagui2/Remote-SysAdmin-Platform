@@ -459,6 +459,9 @@ def agent_command_result(request):
     print("Received command result:", data)
     return JsonResponse({"status": "received"})
 
+
+PROTECTED_SERVICE_NAMES = {"wuauserv", "windefend", "mpssvc", "eventlog", "termservice", "sshd"}
+
 @login_required
 def debug_queue_command(request):
     if request.method != "POST":
@@ -472,13 +475,16 @@ def debug_queue_command(request):
     command_name = request.POST.get("command")
     service_name = request.POST.get("service_name") or None
     if command_name in ("start_service", "stop_service", "restart_service"):
-        #only a service this machine has actually reported can be targeted,
-        #never an arbitrary name
+        # Only a service this machine has actually reported can be targeted, never an arbitrary
+        # name - but the agent reports every installed service, so this alone still includes
+        # things like Windows Update. The protected list below is what actually excludes those.
         known_names = {
             s.get("Name") for s in (computer.latest_services or {}).get("Services") or []
             if isinstance(s, dict)
         }
         if service_name not in known_names:
+            return HttpResponse(status=400)
+        if service_name is not None and service_name.lower() in PROTECTED_SERVICE_NAMES:
             return HttpResponse(status=400)
 
     pid = request.POST.get("pid")

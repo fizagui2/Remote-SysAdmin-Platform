@@ -706,6 +706,35 @@ class OwnershipTests(TestCase):
         self.assertEqual(Computer.objects.count(), 3)
         self.assertFalse(Command.objects.exists())
 
+    def test_service_command_rejects_a_name_the_machine_never_reported(self):
+        self.client.force_login(self.ana)
+        Computer.objects.filter(hostname="ANA-PC").update(
+            latest_services={"Services": [{"Name": "Spooler", "DisplayName": "Print Spooler", "Status": "Running"}]},
+        )
+        response = self.queue(hostname="ANA-PC", command="stop_service", service_name="MadeUpService")
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(Command.objects.exists())
+
+    def test_service_command_allows_a_reported_unprotected_service(self):
+        self.client.force_login(self.ana)
+        Computer.objects.filter(hostname="ANA-PC").update(
+            latest_services={"Services": [{"Name": "Spooler", "DisplayName": "Print Spooler", "Status": "Running"}]},
+        )
+        response = self.queue(hostname="ANA-PC", command="stop_service", service_name="Spooler")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Command.objects.get().service_name, "Spooler")
+
+    def test_service_command_rejects_a_protected_service_even_if_reported(self):
+        # Reported doesn't mean safe - the agent reports every installed service, so a machine
+        # legitimately "reporting" Windows Update must not be enough to let it be stopped.
+        self.client.force_login(self.ana)
+        Computer.objects.filter(hostname="ANA-PC").update(
+            latest_services={"Services": [{"Name": "wuauserv", "DisplayName": "Windows Update", "Status": "Running"}]},
+        )
+        response = self.queue(hostname="ANA-PC", command="stop_service", service_name="wuauserv")
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(Command.objects.exists())
+
     def test_queue_command_ignores_offsite_next(self):
         self.client.force_login(self.ana)
         response = self.queue(hostname="ANA-PC", redirect="1", next="https://evil.example.com/")

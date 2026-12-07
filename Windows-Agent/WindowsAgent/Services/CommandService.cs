@@ -9,6 +9,11 @@ namespace WindowsAgent.Services;
 //if it isn't, these throw and get reported back as a failed result rather than crashing the agent
 public class CommandService
 {
+    private static readonly HashSet<string> ProtectedServiceNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "wuauserv", "WinDefend", "mpssvc", "EventLog", "TermService", "sshd",
+    };
+
     public CommandResult Execute(AgentCommand command)
     {
         try
@@ -64,6 +69,9 @@ public class CommandService
         if (string.IsNullOrEmpty(command.ServiceName))
             return Failed(command, "No ServiceName provided.");
 
+        if (ProtectedServiceNames.Contains(command.ServiceName))
+            return Failed(command, $"'{command.ServiceName}' is a protected system service and cannot be controlled remotely.");
+
         using var service = new ServiceController(command.ServiceName);
         action(service);
         service.WaitForStatus(expectedStatus, TimeSpan.FromSeconds(15));
@@ -74,6 +82,9 @@ public class CommandService
     {
         if (string.IsNullOrEmpty(command.ServiceName))
             return Failed(command, "No ServiceName provided.");
+
+        if (ProtectedServiceNames.Contains(command.ServiceName))
+            return Failed(command, $"'{command.ServiceName}' is a protected system service and cannot be controlled remotely.");
 
         using var service = new ServiceController(command.ServiceName);
         if (service.Status != ServiceControllerStatus.Stopped)
