@@ -38,8 +38,8 @@ public static class PathGuard
         if (!IsAllowed(path))
             return false;
 
-        var fullPath = Path.GetFullPath(path!);
-        var fullStartup = Path.GetFullPath(StartupFolder);
+        var fullPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path!));
+        var fullStartup = Path.TrimEndingDirectorySeparator(Path.GetFullPath(StartupFolder));
         var touchesStartup = fullPath.Equals(fullStartup, StringComparison.OrdinalIgnoreCase)
             || fullPath.StartsWith(fullStartup + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 
